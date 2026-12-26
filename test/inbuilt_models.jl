@@ -31,6 +31,7 @@ using SeisModels
             @test !hasdensity(IASP91)
             @test !hasattenuation(IASP91)
             @test_throws ArgumentError mass(IASP91)
+            @test vp(IASP91, 100, depth=true) ≈ 8.0476 atol=0.0001
         end
 
         @testset "PREM" begin
@@ -43,6 +44,11 @@ using SeisModels
             @test reffrequency(PREM) == 1.0
             @test Qμ(PREM, 1000) ≈ 84.6
             @test eta(PREM, 1000) == 1.0
+            # Values of the polynomials in Table I of Dziewoński & Anderson (1981)
+            @test vs(PREM, 500, depth=true) ≈ 5.22421 atol=0.0001
+            @test vsv(PREM, 500, depth=true) ≈ 5.22421 atol=0.0001
+            @test vsh(PREM, 500, depth=true) ≈ 5.22421 atol=0.0001
+            @test vp(PREM, 24.5, depth=true) ≈ 8.1106 atol=0.0001
             @test moment_of_inertia(PREM)/(
                 mass(PREM)*surface_radius(PREM)^2*1e6) ≈ 0.3308 atol=0.0001
             @test gravity(PREM, surface_radius(PREM)) ≈ 9.81 atol=0.02
